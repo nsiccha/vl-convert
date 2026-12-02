@@ -10,6 +10,7 @@ __pycache__/
 .DS_Store
 /vl-convert-rs/imports.js
 /dist/
+/artifacts/
 /vl-convert-python/notebooks/.ipynb_checkpoints/
 /vl-convert-python/notebooks/output/
 /vl-convert/tests/output/

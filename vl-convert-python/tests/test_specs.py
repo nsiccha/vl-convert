@@ -73,7 +73,18 @@ def load_expected_png(name, vl_version, theme=None):
 @pytest.mark.parametrize("name", ["circle_binned", "seattle-weather", "stacked_bar_h"])
 @pytest.mark.parametrize(
     "vl_version",
-    ["v5_8", "v5_14", "v5_15", "v5_16", "v5_17", "v5_20", "v5_21", "v6_1", "v6_4", "v6_5"],
+    [
+        "v5_8",
+        "v5_14",
+        "v5_15",
+        "v5_16",
+        "v5_17",
+        "v5_20",
+        "v5_21",
+        "v6_1",
+        "v6_4",
+        "v6_5",
+    ],
 )
 @pytest.mark.parametrize("as_dict", [False, True])
 def test_vega(name, vl_version, as_dict):
@@ -95,18 +106,7 @@ def test_vega(name, vl_version, as_dict):
 @pytest.mark.parametrize("name", ["circle_binned"])
 @pytest.mark.parametrize(
     "vl_version",
-    [
-        "5.8",
-        "5.14",
-        "5.15",
-        "5.16",
-        "5.17",
-        "5.20",
-        "5.21",
-        "6.1",
-        "6.4",
-        "6.5",
-    ],
+    ["5.8", "5.14", "5.15", "5.16", "5.17", "5.20", "5.21", "6.1", "6.4", "6.5"],
 )
 def test_vegalite_to_html_no_bundle(name, vl_version):
     vl_spec = load_vl_spec(name)
@@ -132,18 +132,7 @@ def test_vegalite_to_html_no_bundle(name, vl_version):
 @pytest.mark.parametrize("name", ["circle_binned"])
 @pytest.mark.parametrize(
     "vl_version",
-    [
-        "5.8",
-        "5.14",
-        "5.15",
-        "5.16",
-        "5.17",
-        "5.20",
-        "5.21",
-        "6.1",
-        "6.4",
-        "6.5",
-    ],
+    ["5.8", "5.14", "5.15", "5.16", "5.17", "5.20", "5.21", "6.1", "6.4", "6.5"],
 )
 def test_vegalite_to_html_bundle(name, vl_version):
     vl_spec = load_vl_spec(name)
@@ -301,11 +290,7 @@ def test_png_theme_config(name, scale, theme):
     # Convert directly to image
     config = dict(background=BACKGROUND_COLOR)
     png = vlc.vegalite_to_png(
-        vl_spec,
-        vl_version=vl_version,
-        scale=scale,
-        theme=theme,
-        config=config,
+        vl_spec, vl_version=vl_version, scale=scale, theme=theme, config=config
     )
     check_png(png, expected_png, name=f"png_theme_{name}_{theme}")
 
@@ -387,9 +372,9 @@ def test_pdf_accepts_scale_one():
     svg = vlc.vegalite_to_svg(vl_spec, vl_version=vl_version)
 
     assert vlc.vega_to_pdf(vg_spec, scale=1).startswith(b"%PDF")
-    assert vlc.vegalite_to_pdf(
-        vl_spec, vl_version=vl_version, scale=1
-    ).startswith(b"%PDF")
+    assert vlc.vegalite_to_pdf(vl_spec, vl_version=vl_version, scale=1).startswith(
+        b"%PDF"
+    )
     assert vlc.svg_to_pdf(svg, scale=1).startswith(b"%PDF")
 
 
