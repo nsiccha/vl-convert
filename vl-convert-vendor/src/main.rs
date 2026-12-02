@@ -31,6 +31,8 @@ const VL_PATHS: &[(&str, &str)] = &[
     // 6.1.0 is used by Altair 6.0.0 (keep longer)
     ("6.1", "/npm/vega-lite@6.1.0/+esm"),
     ("6.4", "/npm/vega-lite@6.4.3/+esm"),
+    // The maintained patch in patched/ is built from the continuous legend repair.
+    ("6.5", "/npm/vega-lite@6.5.0/+esm"),
 ];
 const JSDELIVR_URL: &str = "https://cdn.jsdelivr.net";
 const VEGA_PATH: &str = "/npm/vega@6.4.0/+esm";
@@ -196,6 +198,13 @@ fn main() {
     // Clean up temporary deno.json and deno.lock
     fs::remove_file(&deno_json_path).ok();
     fs::remove_file(vl_convert_rs_path.join("deno.lock")).ok();
+
+    // Recent Deno versions also download jsDelivr source maps. The embedded
+    // module loader includes only JavaScript, so omit these unused build inputs.
+    let source_maps_path = vendor_path.join("cdn.jsdelivr.net/sm");
+    if source_maps_path.exists() {
+        fs::remove_dir_all(source_maps_path).unwrap();
+    }
 
     // Build mapping from actual file paths to canonical import paths
     // Deno 2.x uses hashed filenames like "#+esm_3b53f.js" and truncated directory names

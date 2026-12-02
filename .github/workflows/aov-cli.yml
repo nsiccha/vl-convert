@@ -1,0 +1,121 @@
+name: AlgebraOfVega CLI build
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed source commit
+        required: true
+        type: string
+      publish:
+        description: Publish the verified archives as a prerelease
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aov-cli-${{ inputs.expected_sha }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.repository == 'nsiccha/vl-convert' && !github.event.repository.private
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            dist: linux-64
+          - os: macos-15
+            dist: osx-arm64
+          - os: windows-2022
+            dist: win-64
+    env:
+      RUST_MIN_STACK: "8388608"
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify reviewed source
+        run: |
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: 1.99.0
+      - uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
+        with:
+          version: "24.0"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: ilammy/setup-nasm@72793074d3c8cdda771dba85f6deafe00623038b # v1.5.2
+        if: runner.os == 'Windows'
+        with:
+          version: 2.16.01
+      - name: Build and verify compiler and exports
+        run: |
+          cargo build --release --locked -p vl-convert
+          cargo test --release --locked -p vl-convert-rs --test test_continuous_legends --test test_vl_version -- --test-threads=1
+          cargo test --release --locked -p vl-convert --test test_stdin_stdout -- --test-threads=1
+      - name: Package verified CLI
+        env:
+          AOV_DIST: ${{ matrix.dist }}
+        run: python scripts/package_aov_cli.py "$AOV_DIST"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aov-cli-${{ matrix.dist }}
+          path: artifacts/vl-convert_${{ matrix.dist }}.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: build
+    if: inputs.publish && github.repository == 'nsiccha/vl-convert' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: aov-cli-*
+          path: artifacts
+          merge-multiple: true
+      - name: Verify archive provenance and produce checksums
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          root = pathlib.Path('artifacts')
+          names = {'vl-convert_linux-64.zip', 'vl-convert_osx-arm64.zip', 'vl-convert_win-64.zip'}
+          assert {p.name for p in root.iterdir()} == names
+          checksums = []
+          for name in sorted(names):
+              path = root / name
+              with zipfile.ZipFile(path) as archive:
+                  metadata = json.loads(archive.read('bin/aov-build.json'))
+                  assert metadata['source_commit'] == os.environ['EXPECTED_SHA'] == os.environ['GITHUB_SHA']
+                  binary = 'bin/vl-convert.exe' if name == 'vl-convert_win-64.zip' else 'bin/vl-convert'
+                  assert hashlib.sha256(archive.read(binary)).hexdigest() == metadata['binary_sha256']
+              checksums.append(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {name}\n')
+          (root / 'SHA256SUMS').write_text(''.join(checksums))
+          PY
+      - name: Publish complete prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="aov-legend-${GITHUB_SHA:0:12}"
+          gh release create "$tag" artifacts/* --target "$GITHUB_SHA" --draft --prerelease --title "$tag" --notes "Source commit: $GITHUB_SHA"
+          gh release edit "$tag" --draft=false
+          test "$(gh release view "$tag" --json isDraft --jq '.isDraft')" = false
+          test "$(gh release view "$tag" --json assets --jq '.assets | length')" = 4

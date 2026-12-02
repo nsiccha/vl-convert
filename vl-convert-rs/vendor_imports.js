@@ -7,6 +7,7 @@ import * as v_5_20 from "https://cdn.jsdelivr.net/npm/vega-lite@5.20.1/+esm";
 import * as v_5_21 from "https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/+esm";
 import * as v_6_1 from "https://cdn.jsdelivr.net/npm/vega-lite@6.1.0/+esm";
 import * as v_6_4 from "https://cdn.jsdelivr.net/npm/vega-lite@6.4.3/+esm";
+import * as v_6_5 from "https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/+esm";
 import * as vega from "https://cdn.jsdelivr.net/npm/vega@6.4.0/+esm";
 import * as vegaThemes from "https://cdn.jsdelivr.net/npm/vega-themes@3.0.0/+esm";
 import * as vegaEmbed from "https://cdn.jsdelivr.net/npm/vega-embed@7.2.0/+esm";

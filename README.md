@@ -1,5 +1,10 @@
 # VlConvert
 
+This maintained branch includes AlgebraOfVega's continuous fill/stroke legend
+repair in the default Vega-Lite 6.5 compiler. See the
+[patch provenance and build instructions](vl-convert-vendor/LEGEND-PATCH.md).
+Its CLI archives are published separately from the upstream package releases.
+
 VlConvert converts [Vega-Lite](https://vega.github.io/vega-lite/),
 [Vega](https://vega.github.io/vega/), and SVG input into formats for documents,
 applications, and web pages. It is available as:

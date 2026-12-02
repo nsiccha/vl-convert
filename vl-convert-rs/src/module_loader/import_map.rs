@@ -64,6 +64,8 @@ pub enum VlVersion {
     v6_1,
     /// Vega-Lite 6.4 compiler.
     v6_4,
+    /// Vega-Lite 6.5 compiler.
+    v6_5,
 }
 
 impl VlVersion {
@@ -79,6 +81,7 @@ impl VlVersion {
             v5_21 => "/npm/vega-lite@5.21.0/+esm",
             v6_1 => "/npm/vega-lite@6.1.0/+esm",
             v6_4 => "/npm/vega-lite@6.4.3/+esm",
+            v6_5 => "/npm/vega-lite@6.5.0/+esm",
         };
         path.to_string()
     }
@@ -100,12 +103,13 @@ impl VlVersion {
             v5_21 => "5.21",
             v6_1 => "6.1",
             v6_4 => "6.4",
+            v6_5 => "6.5",
         }
     }
 }
 
 /// Default Vega-Lite major/minor selector.
-pub const DEFAULT_VL_VERSION: &str = "6.4";
+pub const DEFAULT_VL_VERSION: &str = "6.5";
 
 impl Default for VlVersion {
     fn default() -> Self {
@@ -138,6 +142,7 @@ impl FromStr for VlVersion {
             "5.21" | "v5.21" | "5_21" | "v5_21" => Self::v5_21,
             "6.1" | "v6.1" | "6_1" | "v6_1" => Self::v6_1,
             "6.4" | "v6.4" | "6_4" | "v6_4" => Self::v6_4,
+            "6.5" | "v6.5" | "6_5" | "v6_5" => Self::v6_5,
             _ => bail!("Unsupported Vega-Lite version string {}", s),
         })
     }
@@ -154,10 +159,21 @@ pub const VL_VERSIONS: &[VlVersion] = &[
     VlVersion::v5_21,
     VlVersion::v6_1,
     VlVersion::v6_4,
+    VlVersion::v6_5,
 ];
 
 pub fn build_import_map() -> HashMap<String, String> {
     let mut m: HashMap<String, String> = HashMap::new();
+    m.insert(
+        "/npm/d3-color@3.1.1/+esm".to_string(),
+        include_str!("../../vendor/cdn.jsdelivr.net/npm/#d3-color@%5e3.1.0_93210/#+esm_3b53f.js")
+            .to_string(),
+    );
+    m.insert(
+        "/npm/d3-geo@3.1.2/+esm".to_string(),
+        include_str!("../../vendor/cdn.jsdelivr.net/npm/#d3-geo@%5e3.1.1_58289/#+esm_3b53f.js")
+            .to_string(),
+    );
     m.insert(
         "/npm/fast-json-stable-stringify@2.1.0/+esm".to_string(),
         include_str!(
@@ -182,12 +198,8 @@ pub fn build_import_map() -> HashMap<String, String> {
         include_str!("../../vendor/cdn.jsdelivr.net/npm/clone@2.1.2/#+esm_3b53f.js").to_string(),
     );
     m.insert(
-        "/npm/d3-array@3.2.4/+esm".to_string(),
-        include_str!("../../vendor/cdn.jsdelivr.net/npm/d3-array@3.2.4/#+esm_3b53f.js").to_string(),
-    );
-    m.insert(
-        "/npm/d3-color@3.1.0/+esm".to_string(),
-        include_str!("../../vendor/cdn.jsdelivr.net/npm/d3-color@3.1.0/#+esm_3b53f.js").to_string(),
+        "/npm/d3-array@3.2.5/+esm".to_string(),
+        include_str!("../../vendor/cdn.jsdelivr.net/npm/d3-array@3.2.5/#+esm_3b53f.js").to_string(),
     );
     m.insert(
         "/npm/d3-delaunay@6.0.4/+esm".to_string(),
@@ -220,10 +232,6 @@ pub fn build_import_map() -> HashMap<String, String> {
         "/npm/d3-geo-projection@4.0.0/+esm".to_string(),
         include_str!("../../vendor/cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/#+esm_3b53f.js")
             .to_string(),
-    );
-    m.insert(
-        "/npm/d3-geo@3.1.1/+esm".to_string(),
-        include_str!("../../vendor/cdn.jsdelivr.net/npm/d3-geo@3.1.1/#+esm_3b53f.js").to_string(),
     );
     m.insert(
         "/npm/d3-hierarchy@3.1.2/+esm".to_string(),
@@ -412,6 +420,11 @@ pub fn build_import_map() -> HashMap<String, String> {
     m.insert(
         "/npm/vega-lite@6.4.3/+esm".to_string(),
         include_str!("../../vendor/cdn.jsdelivr.net/npm/vega-lite@6.4.3/#+esm_3b53f.js")
+            .to_string(),
+    );
+    m.insert(
+        "/npm/vega-lite@6.5.0/+esm".to_string(),
+        include_str!("../../vendor/cdn.jsdelivr.net/npm/vega-lite@6.5.0/#+esm_3b53f.js")
             .to_string(),
     );
     m.insert(

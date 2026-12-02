@@ -287,6 +287,7 @@ mod test_vl2vg {
             "v5_21",
             "v6_1",
             "v6_4",
+            "v6_5",
         )]
         vl_version: &str,
 
@@ -353,6 +354,7 @@ mod test_vl2html_no_bundle {
             "5.21",
             "6.1",
             "6.4",
+            "6.5",
         )]
         vl_version: &str,
 
@@ -403,6 +405,7 @@ mod test_vl2html_bundle {
             "5.21",
             "6.1",
             "6.4",
+            "6.5",
         )]
         vl_version: &str,
 

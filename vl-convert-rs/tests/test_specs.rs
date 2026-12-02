@@ -348,6 +348,7 @@ mod test_vegalite_to_vega {
             VlVersion::v5_21,
             VlVersion::v6_1,
             VlVersion::v6_4,
+            VlVersion::v6_5,
         )]
         vl_version: VlVersion,
 
@@ -392,6 +393,7 @@ mod test_vegalite_to_html_no_bundle {
             VlVersion::v5_21,
             VlVersion::v6_1,
             VlVersion::v6_4,
+            VlVersion::v6_5,
         )]
         vl_version: VlVersion,
 
@@ -439,6 +441,7 @@ mod test_vegalite_to_html_bundle {
             VlVersion::v5_21,
             VlVersion::v6_1,
             VlVersion::v6_4,
+            VlVersion::v6_5,
         )]
         vl_version: VlVersion,
 

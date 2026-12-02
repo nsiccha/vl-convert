@@ -73,7 +73,7 @@ def load_expected_png(name, vl_version, theme=None):
 @pytest.mark.parametrize("name", ["circle_binned", "seattle-weather", "stacked_bar_h"])
 @pytest.mark.parametrize(
     "vl_version",
-    ["v5_8", "v5_14", "v5_15", "v5_16", "v5_17", "v5_20", "v5_21", "v6_1", "v6_4"],
+    ["v5_8", "v5_14", "v5_15", "v5_16", "v5_17", "v5_20", "v5_21", "v6_1", "v6_4", "v6_5"],
 )
 @pytest.mark.parametrize("as_dict", [False, True])
 def test_vega(name, vl_version, as_dict):
@@ -105,6 +105,7 @@ def test_vega(name, vl_version, as_dict):
         "5.21",
         "6.1",
         "6.4",
+        "6.5",
     ],
 )
 def test_vegalite_to_html_no_bundle(name, vl_version):
@@ -141,6 +142,7 @@ def test_vegalite_to_html_no_bundle(name, vl_version):
         "5.21",
         "6.1",
         "6.4",
+        "6.5",
     ],
 )
 def test_vegalite_to_html_bundle(name, vl_version):
