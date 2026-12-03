@@ -1,8 +1,9 @@
-# Maintained continuous legend repair
+# Maintained continuous legend and literal field repairs
 
 This fork adds Vega-Lite 6.5 as the default compiler. Its vendored 6.5 module
-includes the continuous fill/stroke legend repair from Vega-Lite source commit
-`0878c99f5afba15e10b1a34ae1109273a5acfa0a`. It is a maintained patch, not the
+includes the continuous fill/stroke legend and literal field repairs from
+Vega-Lite source commit
+`d5e46a1859151ae87189902cd5e3e4bf4f640d2e`. It is a maintained patch, not the
 unmodified npm 6.5.0 release. The other version selectors retain their original
 compilers.
 
@@ -10,6 +11,11 @@ The patch preserves a continuous gradient when fill and stroke share a paint
 mapping, respects disabled and authored guides, and retains categorical symbol
 legends. Static SVG, PNG and PDF exports use the same compiler repair as
 AlgebraOfVega's browser renderer.
+
+Literal field references preserve backslashes, dots, brackets and quotes.
+Regression and loess defaults write literal output keys, and generated tooltip
+and ARIA expressions preserve field names and title text. Nested input paths
+and explicit output aliases retain their semantics.
 
 To rebuild, check out that Vega-Lite source commit (or the distribution branch
 with the identical source), install its locked dependencies with `npm ci`, then
@@ -28,8 +34,13 @@ vendoring tool copies this generated module over the downloaded 6.5.0 module.
 No JavaScript source is edited after bundling. All static conversions remain
 offline; Node and Deno are build dependencies only.
 
-The vendor refresh was generated with Deno 2.9.6. Its dependency resolution also
-updates the shared D3 patch releases: d3-array 3.2.4 to 3.2.5, d3-color 3.1.0 to
+This compiler-only refresh retains the existing dependency graph. After the
+build script, the patch was copied to the existing import-map target
+`vl-convert-rs/vendor/cdn.jsdelivr.net/npm/vega-lite@6.5.0/#+esm_3b53f.js`,
+the same copy performed by the vendoring tool. No other vendored module changed.
+
+The previous full vendor refresh was generated with Deno 2.9.6. Its dependency
+resolution updated the shared D3 patch releases: d3-array 3.2.4 to 3.2.5, d3-color 3.1.0 to
 3.1.1, and d3-geo 3.1.1 to 3.1.2. Vega remains 6.4.0. Downloaded source maps are
 omitted because the embedded module loader does not include them.
 

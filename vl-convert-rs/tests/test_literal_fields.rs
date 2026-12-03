@@ -1,0 +1,127 @@
+use serde_json::{json, Value};
+use vl_convert_rs::converter::{PdfOpts, PngOpts, SvgOpts, VlOpts};
+use vl_convert_rs::VlConverter;
+
+fn field_reference(name: &str) -> String {
+    let mut reference = String::new();
+    for c in name.chars() {
+        if matches!(c, '\\' | '.' | '[' | ']' | '\'' | '"') {
+            reference.push('\\');
+        }
+        reference.push(c);
+    }
+    reference
+}
+
+fn points(name: &str) -> Value {
+    json!({
+        "data": {"values": [{name: 1, "y": 3}, {name: 2, "y": 4}]},
+        "mark": {"type": "point", "tooltip": true},
+        "encoding": {
+            "x": {"field": field_reference(name), "type": "quantitative"},
+            "y": {"field": "y", "type": "quantitative"}
+        }
+    })
+}
+
+fn point_positions(svg: &str) -> Vec<String> {
+    let doc = roxmltree::Document::parse(svg).unwrap();
+    doc.descendants()
+        .filter(|n| n.attribute("aria-roledescription") == Some("point"))
+        .map(|n| {
+            let position = n.attribute("transform").unwrap();
+            assert!(position.starts_with("translate("), "{position}");
+            assert!(!position.contains("NaN") && !position.contains("Infinity"));
+            position.to_string()
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn literal_fields_render_positions_and_labels() {
+    let converter = VlConverter::default();
+    for name in ["a.b", "a\\b", "a\\.b", "a\\\\.b", "a[0]", "a\"b", "a'b"] {
+        let output = converter
+            .vegalite_to_svg(points(name), VlOpts::default(), SvgOpts::default())
+            .await
+            .unwrap();
+        let positions = point_positions(&output.svg);
+        assert_eq!(positions.len(), 2, "{name}");
+        assert_ne!(positions[0], positions[1], "{name}");
+        let doc = roxmltree::Document::parse(&output.svg).unwrap();
+        let labels: Vec<_> = doc
+            .descendants()
+            .filter(|n| n.attribute("aria-roledescription") == Some("point"))
+            .map(|n| n.attribute("aria-label").unwrap())
+            .collect();
+        assert_eq!(
+            labels,
+            [format!("{name}: 1; y: 3"), format!("{name}: 2; y: 4")]
+        );
+
+        let nominal = json!({
+            "data": {"values": [{name: ["first", "second"]}]},
+            "mark": {"type": "point", "tooltip": true},
+            "encoding": {"color": {"field": field_reference(name), "type": "nominal"}}
+        });
+        let output = converter
+            .vegalite_to_svg(nominal, VlOpts::default(), SvgOpts::default())
+            .await
+            .unwrap();
+        let doc = roxmltree::Document::parse(&output.svg).unwrap();
+        assert!(doc.descendants().any(|n| {
+            n.attribute("aria-roledescription") == Some("point")
+                && n.attribute("aria-label") == Some(format!("{name}: first second").as_str())
+        }));
+    }
+}
+
+#[tokio::test]
+async fn regression_and_loess_preserve_default_and_explicit_output_keys() {
+    let converter = VlConverter::default();
+    for transform in ["regression", "loess"] {
+        for explicit in [false, true] {
+            let (x, y) = if explicit {
+                ("out\\.x", "out\"y")
+            } else {
+                ("x.y", "value[0]")
+            };
+            let mut operation = json!({transform: "value\\[0\\]", "on": "x\\.y"});
+            if explicit {
+                operation["as"] = json!([x, y]);
+            }
+            let spec = json!({
+                "data": {"values": [{"x.y": 1, "value[0]": 2}, {"x.y": 2, "value[0]": 4}, {"x.y": 3, "value[0]": 6}]},
+                "transform": [operation],
+                "mark": "point",
+                "encoding": {
+                    "x": {"field": field_reference(x), "type": "quantitative"},
+                    "y": {"field": field_reference(y), "type": "quantitative"}
+                }
+            });
+            let output = converter
+                .vegalite_to_svg(spec, VlOpts::default(), SvgOpts::default())
+                .await
+                .unwrap();
+            let positions = point_positions(&output.svg);
+            assert!(positions.len() >= 2, "{transform}, explicit={explicit}");
+            assert_ne!(positions.first(), positions.last());
+        }
+    }
+}
+
+#[tokio::test]
+async fn quoted_backslash_fields_export_png_and_pdf() {
+    let converter = VlConverter::default();
+    let spec = points("a\\.b\"");
+    let png = converter
+        .vegalite_to_png(spec.clone(), VlOpts::default(), PngOpts::default())
+        .await
+        .unwrap();
+    assert!(png.data.starts_with(b"\x89PNG\r\n\x1a\n"));
+    let pdf = converter
+        .vegalite_to_pdf(spec, VlOpts::default(), PdfOpts::default())
+        .await
+        .unwrap();
+    assert!(pdf.data.starts_with(b"%PDF-"));
+}
