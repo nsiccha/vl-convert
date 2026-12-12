@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER_SOURCE = "d5e46a1859151ae87189902cd5e3e4bf4f640d2e"
+COMPILER_SOURCE = "db9e0d106540096830f2af7ec1cc1454439e68f3"
 
 
 def main():

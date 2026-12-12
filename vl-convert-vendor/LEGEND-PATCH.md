@@ -1,9 +1,9 @@
-# Maintained continuous legend and literal field repairs
+# Maintained legend and literal field repairs
 
 This fork adds Vega-Lite 6.5 as the default compiler. Its vendored 6.5 module
-includes the continuous fill/stroke legend and literal field repairs from
-Vega-Lite source commit
-`d5e46a1859151ae87189902cd5e3e4bf4f640d2e`. It is a maintained patch, not the
+includes the continuous fill/stroke legend, literal field, and conditional
+color legend repairs from Vega-Lite source commit
+`db9e0d106540096830f2af7ec1cc1454439e68f3`. It is a maintained patch, not the
 unmodified npm 6.5.0 release. The other version selectors retain their original
 compilers.
 
@@ -16,6 +16,13 @@ Literal field references preserve backslashes, dots, brackets and quotes.
 Regression and loess defaults write literal output keys, and generated tooltip
 and ARIA expressions preserve field names and title text. Nested input paths
 and explicit output aliases retain their semantics.
+
+Conditional color rules (`config.scale.invalid` and value conditions on
+field-encoded `color`/`fill`/`stroke` channels) do not leak into unrelated
+symbol legends (`shape`, `size`, `strokeDash`, `strokeWidth`, `opacity`), while
+explicit symbol colors, `symbolBaseFillColor`, unfilled transparent fills,
+color legends, fixed and value-fallback colors, and data mark conditions remain
+intact.
 
 To rebuild, check out that Vega-Lite source commit (or the distribution branch
 with the identical source), install its locked dependencies with `npm ci`, then

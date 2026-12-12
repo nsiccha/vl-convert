@@ -63,7 +63,7 @@ jobs:
       - name: Build and verify compiler and exports
         run: |
           cargo build --release --locked -p vl-convert
-          cargo test --release --locked -p vl-convert-rs --test test_continuous_legends --test test_literal_fields --test test_vl_version -- --test-threads=1
+          cargo test --release --locked -p vl-convert-rs --test test_continuous_legends --test test_literal_fields --test test_legend_conditional_color --test test_vl_version -- --test-threads=1
           cargo test --release --locked -p vl-convert --test test_stdin_stdout -- --test-threads=1
       - name: Package verified CLI
         env:
