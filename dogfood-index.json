@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/vl-convert",
+    "ref": "dogfood",
+    "sha": "84f001ffebf1d268bb7f13ddadcd76a75221c574"
+  },
+  "upstream": {
+    "repo": "vega/vl-convert",
+    "ref": "main",
+    "sha": "aceea6d5d46b9aeacf3ee824ae2d53a6fd9f9e56"
+  },
+  "problems": [
+    {
+      "id": "paint-legends",
+      "title": "Keep continuous fill and stroke legends in static exports",
+      "summary": "The embedded Vega-Lite compiler must carry the same change as the browser build. Continuous paint channels can lose their legends when compiled. The repair preserves the scale and its guide.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "99f4192a3a87a610e5ce8c7fecb3c769a953d19c",
+          "4cb4469b5768bca3daee993e724fc7946d14f79e"
+        ],
+        "commits": [],
+        "why_together": "Static output uses the embedded compiler selected by the version map."
+      },
+      "depends_on": [
+        "nsiccha/vega-lite#paint-legends"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "432ea246b36a77161ee5bc351c129014abe6ea79",
+          "why": "Compiler with the corresponding repair."
+        }
+      ],
+      "validation": [
+        {
+          "base": "84f001ffebf1d268bb7f13ddadcd76a75221c574",
+          "tests": [
+            "vl2svg with Vega-Lite 6.5"
+          ],
+          "result": "passed",
+          "detail": "The packaged CLI for 84f001ffebf1 passed two gradient checks and five escaped field-name checks."
+        }
+      ]
+    },
+    {
+      "id": "literal-fields",
+      "title": "Preserve literal field names in static exports",
+      "summary": "The embedded Vega-Lite compiler must carry the same change as the browser build. A literal field containing path syntax can be interpreted as a nested lookup. Compilation and guides must agree on escaping.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "84f001ffebf1d268bb7f13ddadcd76a75221c574"
+        ],
+        "commits": [],
+        "why_together": "Static output uses the embedded compiler selected by the version map."
+      },
+      "depends_on": [
+        "paint-legends",
+        "nsiccha/vega-lite#literal-fields"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "a9564ffcbf5b8f6a187217018f9435c84b5b0821",
+          "why": "Compiler with the corresponding repair."
+        }
+      ],
+      "validation": [
+        {
+          "base": "84f001ffebf1d268bb7f13ddadcd76a75221c574",
+          "tests": [
+            "vl2svg with Vega-Lite 6.5"
+          ],
+          "result": "passed",
+          "detail": "The packaged CLI for 84f001ffebf1 passed two gradient checks and five escaped field-name checks."
+        }
+      ]
+    }
+  ]
+}
