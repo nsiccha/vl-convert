@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER_SOURCE = "db9e0d106540096830f2af7ec1cc1454439e68f3"
+COMPILER_SOURCE = "124fcc0198caadab6d9368084007ae1d2ec132e4"
 
 
 def main():
@@ -68,6 +68,76 @@ def main():
                     n.get("fill") and n.get("fill") == n.get("stroke") for n in cells
                 )
                 assert cells[0].get("fill") != cells[1].get("fill")
+    region = {
+        "width": 300,
+        "height": 300,
+        "padding": 0,
+        "autosize": "none",
+        "data": {"values": [{"x": 2, "y": 8}, {"x": 8, "y": 2}]},
+        "mark": {"type": "point", "filled": True},
+        "params": [{"name": "brush", "select": {"type": "region"}}],
+        "encoding": {
+            "x": {
+                "field": "x",
+                "type": "quantitative",
+                "scale": {"domain": [0, 10]},
+                "axis": None,
+            },
+            "y": {
+                "field": "y",
+                "type": "quantitative",
+                "scale": {"domain": [0, 10]},
+                "axis": None,
+            },
+            "color": {
+                "condition": {"param": "brush", "empty": False, "value": "#ff0000"},
+                "value": "#222222",
+            },
+        },
+    }
+    with tempfile.TemporaryDirectory() as temp:
+        formats = [
+            ("vg", None),
+            ("svg", None),
+            ("png", b"\x89PNG\r\n\x1a\n"),
+            ("pdf", b"%PDF-"),
+        ]
+        for ext, magic in formats:
+            output = Path(temp) / f"region.{ext}"
+            subprocess.run(
+                [str(binary), f"vl2{ext}", "--vl-version", "6.5.0", "-o", str(output)],
+                input=json.dumps(region),
+                text=True,
+                check=True,
+            )
+            data = output.read_bytes()
+            if magic:
+                assert data.startswith(magic), ext
+            elif ext == "vg":
+                compiled = data.decode()
+                for name in ("lassoAppend", "lassoPath", "intersectLasso"):
+                    assert name in compiled, name
+                assert any(d["name"] == "brush_store" for d in json.loads(data)["data"])
+            else:
+                svg = ElementTree.fromstring(data)
+                paths = [n.get("d") for n in svg.iter() if n.get("d") is not None]
+                assert all(d == "" or d[0] in "Mm" for d in paths), paths
+                points = [
+                    n for n in svg.iter() if n.get("aria-roledescription") == "point"
+                ]
+                # Vega's linear scale puts y = 8 at 300 * (1 - 0.8), which is
+                # 59.999999999999986 in double precision: compare numbers.
+                placed = [
+                    [float(v) for v in n.get("transform")[len("translate(") : -1].split(",")]
+                    for n in points
+                ]
+                wanted = [[60, 60], [240, 240]]
+                assert len(placed) == len(wanted) and all(
+                    abs(a - b) < 1e-9
+                    for got, want in zip(placed, wanted)
+                    for a, b in zip(got, want)
+                ), placed
+                assert all(n.get("fill") == "#222222" for n in points)
     metadata = {
         "source_commit": source,
         "compiler_source_commit": COMPILER_SOURCE,

@@ -31,7 +31,8 @@ const VL_PATHS: &[(&str, &str)] = &[
     // 6.1.0 is used by Altair 6.0.0 (keep longer)
     ("6.1", "/npm/vega-lite@6.1.0/+esm"),
     ("6.4", "/npm/vega-lite@6.4.3/+esm"),
-    // The maintained patch in patched/ includes continuous legend, literal field, and conditional color legend repairs.
+    // The maintained patch in patched/ adds region selections and includes continuous legend, literal field,
+    // conditional color legend and empty region path repairs.
     ("6.5", "/npm/vega-lite@6.5.0/+esm"),
 ];
 const JSDELIVR_URL: &str = "https://cdn.jsdelivr.net";

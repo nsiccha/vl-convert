@@ -5,7 +5,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Reuse Vega-Lite's browser build, emitting ESM for vl-convert's module loader.
 // Its sole external dependency is the Vega already embedded by vl-convert.
-const source = 'db9e0d106540096830f2af7ec1cc1454439e68f3';
+const source = '124fcc0198caadab6d9368084007ae1d2ec132e4';
 const checkout = resolve(process.argv[2] ?? '../vega-lite');
 execFileSync('git', ['diff', '--exit-code', source, '--', 'src', 'rollup.config.js',
   'package.json', 'package-lock.json', 'tsconfig.build.json'], {cwd: checkout, stdio: 'inherit'});
@@ -27,7 +27,7 @@ try {
     format: 'esm',
     sourcemap: false,
     paths: {vega: '/npm/vega@6.4.0/+esm'},
-    banner: `/*! Vega-Lite 6.5.0, BSD-3-Clause. Continuous legend, literal field, and conditional color legend repair source: ${source}. */`,
+    banner: `/*! Vega-Lite 6.5.0, BSD-3-Clause. Region selections (#9723) with continuous legend, literal field, conditional color legend and empty region path repairs, source: ${source}. */`,
   });
   await copyFile(generated, destination);
 } finally {
