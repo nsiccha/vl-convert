@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-12T21:39:34Z",
+  "prepared_at": "2026-12-19T21:36:46Z",
   "line": {
     "repo": "nsiccha/vl-convert",
     "ref": "dogfood",
-    "sha": "84f001ffebf1d268bb7f13ddadcd76a75221c574"
+    "sha": "27202c641a2c9cc104da619594be7c826c341a37"
   },
   "upstream": {
     "repo": "vega/vl-convert",
@@ -40,12 +40,16 @@
       ],
       "validation": [
         {
-          "base": "84f001ffebf1d268bb7f13ddadcd76a75221c574",
+          "base": "27202c641a2c9cc104da619594be7c826c341a37",
           "tests": [
-            "vl2svg with Vega-Lite 6.5"
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Vega-Lite 6.5 specifications",
+            "Packaged executable"
           ],
           "result": "passed",
-          "detail": "The packaged CLI for 84f001ffebf1 passed two gradient checks and five escaped field-name checks."
+          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
         }
       ]
     },
@@ -77,12 +81,98 @@
       ],
       "validation": [
         {
-          "base": "84f001ffebf1d268bb7f13ddadcd76a75221c574",
+          "base": "27202c641a2c9cc104da619594be7c826c341a37",
           "tests": [
-            "vl2svg with Vega-Lite 6.5"
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Vega-Lite 6.5 specifications",
+            "Packaged executable"
           ],
           "result": "passed",
-          "detail": "The packaged CLI for 84f001ffebf1 passed two gradient checks and five escaped field-name checks."
+          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+        }
+      ]
+    },
+    {
+      "id": "conditional-color-legends",
+      "title": "Keep conditional color rules out of unrelated legends in static exports",
+      "summary": "The embedded Vega-Lite compiler must carry the same change as the browser build. Conditional color rules leaked into shape, size, dash, width and opacity legends.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "e2c97a40060d398a33961d7687affa9e573860a6"
+        ],
+        "commits": [],
+        "why_together": "Static output uses the embedded compiler selected by the version map."
+      },
+      "depends_on": [
+        "literal-fields",
+        "nsiccha/vega-lite#conditional-color-legends"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "db9e0d106540096830f2af7ec1cc1454439e68f3",
+          "why": "Compiler with the corresponding repair."
+        }
+      ],
+      "validation": [
+        {
+          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "tests": [
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Vega-Lite 6.5 specifications",
+            "Packaged executable"
+          ],
+          "result": "passed",
+          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+        }
+      ]
+    },
+    {
+      "id": "region-path",
+      "title": "Export region selections with a valid initial path",
+      "summary": "The embedded compiler rejected region selections. It now accepts them and starts a global brush with empty path data.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "27202c641a2c9cc104da619594be7c826c341a37"
+        ],
+        "commits": [],
+        "why_together": "Static output uses the embedded compiler selected by the version map."
+      },
+      "depends_on": [
+        "conditional-color-legends",
+        "nsiccha/vega-lite#region-path"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "124fcc0198caadab6d9368084007ae1d2ec132e4",
+          "why": "Compiler with the corresponding repair."
+        }
+      ],
+      "validation": [
+        {
+          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "tests": [
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Vega-Lite 6.5 specifications",
+            "Packaged executable"
+          ],
+          "result": "passed",
+          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
         }
       ]
     }
