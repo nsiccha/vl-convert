@@ -111,6 +111,37 @@ async fn regression_and_loess_preserve_default_and_explicit_output_keys() {
 }
 
 #[tokio::test]
+async fn flatten_preserves_default_and_explicit_output_keys() {
+    let converter = VlConverter::default();
+    for name in ["a.b", "a\\b", "a\\.b", "a\\\\.b", "a[0]", "a\"b", "a'b"] {
+        for explicit in [false, true] {
+            let output_name = if explicit { "out.x" } else { name };
+            let mut operation = json!({"flatten": [field_reference(name)]});
+            if explicit {
+                operation["as"] = json!([output_name]);
+            }
+            let spec = json!({
+                "data": {"values": [{name: [1, 2], "y": 3}, {name: [3], "y": 4}]},
+                "transform": [operation],
+                "mark": "point",
+                "encoding": {
+                    "x": {"field": field_reference(output_name), "type": "quantitative"},
+                    "y": {"field": "y", "type": "quantitative"}
+                }
+            });
+            let output = converter
+                .vegalite_to_svg(spec, VlOpts::default(), SvgOpts::default())
+                .await
+                .unwrap();
+            let mut positions = point_positions(&output.svg);
+            assert_eq!(positions.len(), 3, "{name}, explicit={explicit}");
+            positions.dedup();
+            assert_eq!(positions.len(), 3, "{name}, explicit={explicit}");
+        }
+    }
+}
+
+#[tokio::test]
 async fn quoted_backslash_fields_export_png_and_pdf() {
     let converter = VlConverter::default();
     let spec = points("a\\.b\"");

@@ -5,7 +5,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // Reuse Vega-Lite's browser build, emitting ESM for vl-convert's module loader.
 // Its sole external dependency is the Vega already embedded by vl-convert.
-const source = '124fcc0198caadab6d9368084007ae1d2ec132e4';
+const source = '96cacea8f2937d40b018c5b8b570fe5458f90764';
 const checkout = resolve(process.argv[2] ?? '../vega-lite');
 execFileSync('git', ['diff', '--exit-code', source, '--', 'src', 'rollup.config.js',
   'package.json', 'package-lock.json', 'tsconfig.build.json'], {cwd: checkout, stdio: 'inherit'});

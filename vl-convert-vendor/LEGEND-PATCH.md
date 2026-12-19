@@ -2,7 +2,7 @@
 
 This fork adds Vega-Lite 6.5 as the default compiler. Its vendored 6.5 module
 is built from Vega-Lite source commit
-`124fcc0198caadab6d9368084007ae1d2ec132e4`: upstream's region (lasso)
+`96cacea8f2937d40b018c5b8b570fe5458f90764`: upstream's region (lasso)
 selections ([vega/vega-lite#9723](https://github.com/vega/vega-lite/pull/9723))
 together with the continuous fill/stroke legend, literal field, conditional
 color legend and empty region path repairs. It is a maintained patch, not the
@@ -15,9 +15,9 @@ legends. Static SVG, PNG and PDF exports use the same compiler repair as
 AlgebraOfVega's browser renderer.
 
 Literal field references preserve backslashes, dots, brackets and quotes.
-Regression and loess defaults write literal output keys, and generated tooltip
-and ARIA expressions preserve field names and title text. Nested input paths
-and explicit output aliases retain their semantics.
+Regression, loess and flatten defaults write literal output keys, and generated
+tooltip and ARIA expressions preserve field names and title text. Nested input
+paths and explicit output aliases retain their semantics.
 
 Conditional color rules (`config.scale.invalid` and value conditions on
 field-encoded `color`/`fill`/`stroke` channels) do not leak into unrelated
