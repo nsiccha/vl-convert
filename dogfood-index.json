@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-19T21:36:46Z",
+  "prepared_at": "2026-12-19T23:20:00Z",
   "line": {
     "repo": "nsiccha/vl-convert",
     "ref": "dogfood",
-    "sha": "27202c641a2c9cc104da619594be7c826c341a37"
+    "sha": "233307bc0b8474cf1e34d24abc3ad8f5910af387"
   },
   "upstream": {
     "repo": "vega/vl-convert",
@@ -40,16 +40,24 @@
       ],
       "validation": [
         {
-          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
-            "Vega-Lite 6.5 specifications",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+        },
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Six maintained charts and the flatten chart in four formats"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
         }
       ]
     },
@@ -81,16 +89,24 @@
       ],
       "validation": [
         {
-          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
-            "Vega-Lite 6.5 specifications",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+        },
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Six maintained charts and the flatten chart in four formats"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
         }
       ]
     },
@@ -122,16 +138,24 @@
       ],
       "validation": [
         {
-          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
-            "Vega-Lite 6.5 specifications",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+        },
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Six maintained charts and the flatten chart in four formats"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
         }
       ]
     },
@@ -163,16 +187,73 @@
       ],
       "validation": [
         {
-          "base": "27202c641a2c9cc104da619594be7c826c341a37",
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
-            "Vega-Lite 6.5 specifications",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "36 tests passed on each of the native Linux, macOS and Windows builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/actions/runs/49088193549"
+          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+        },
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Six maintained charts and the flatten chart in four formats"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
+        }
+      ]
+    },
+    {
+      "id": "flatten-field-names",
+      "title": "Name flattened outputs after the literal field in static exports",
+      "summary": "The embedded Vega-Lite compiler must carry the same change as the browser build. A flatten transform without explicit output names kept the escapes of its field reference in the output name.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "233307bc0b8474cf1e34d24abc3ad8f5910af387"
+        ],
+        "commits": [],
+        "why_together": "Static output uses the embedded compiler selected by the version map."
+      },
+      "depends_on": [
+        "literal-fields",
+        "nsiccha/vega-lite#flatten-field-names"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "96cacea8f2937d40b018c5b8b570fe5458f90764",
+          "why": "Compiler with the corresponding repair."
+        }
+      ],
+      "validation": [
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Packaged executable"
+          ],
+          "result": "passed",
+          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+        },
+        {
+          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Six maintained charts and the flatten chart in four formats"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
         }
       ]
     }
