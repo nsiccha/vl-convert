@@ -156,3 +156,50 @@ async fn quoted_backslash_fields_export_png_and_pdf() {
         .unwrap();
     assert!(pdf.data.starts_with(b"%PDF-"));
 }
+
+#[tokio::test]
+async fn aggregate_titles_display_both_literal_field_names() {
+    let converter = VlConverter::default();
+    for (op, style, title) in [
+        ("argmax", "verbal", "a.b for max c.d"),
+        ("argmin", "verbal", "a.b for min c.d"),
+        ("argmax", "functional", "a.b for argmax(c.d)"),
+        ("argmin", "functional", "a.b for argmin(c.d)"),
+        ("argmin", "plain", "a.b"),
+    ] {
+        let spec = json!({
+            "data": {"values": [{"a.b": 1, "c.d": 2}]},
+            "mark": "point",
+            "encoding": {"x": {
+                "field": field_reference("a.b"),
+                "type": "quantitative",
+                "aggregate": {op: field_reference("c.d")}
+            }},
+            "config": {"fieldTitle": style}
+        });
+        let output = converter
+            .vegalite_to_svg(spec, VlOpts::default(), SvgOpts::default())
+            .await
+            .unwrap();
+        let doc = roxmltree::Document::parse(&output.svg).unwrap();
+        let axis = doc
+            .descendants()
+            .find(|n| {
+                n.attribute("class")
+                    .is_some_and(|s| s.split_whitespace().any(|c| c == "role-axis-title"))
+            })
+            .unwrap();
+        assert_eq!(
+            axis.descendants()
+                .find(|n| n.has_tag_name("text"))
+                .and_then(|n| n.text()),
+            Some(title)
+        );
+        let label = format!("{title}: 1");
+        assert!(doc.descendants().any(|n| {
+            n.attribute("aria-roledescription") == Some("point")
+                && n.attribute("aria-label") == Some(label.as_str())
+        }));
+        assert_eq!(point_positions(&output.svg).len(), 1);
+    }
+}
