@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-19T23:20:00Z",
+  "prepared_at": "2026-12-20T12:06:14Z",
   "line": {
     "repo": "nsiccha/vl-convert",
     "ref": "dogfood",
-    "sha": "233307bc0b8474cf1e34d24abc3ad8f5910af387"
+    "sha": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd"
   },
   "upstream": {
     "repo": "vega/vl-convert",
@@ -40,21 +40,21 @@
       ],
       "validation": [
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
         },
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Vega-Lite 6.5 specifications",
-            "Six maintained charts and the flatten chart in four formats"
+            "Thirteen charts in Vega, SVG, PNG and PDF"
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
@@ -89,21 +89,21 @@
       ],
       "validation": [
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
         },
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Vega-Lite 6.5 specifications",
-            "Six maintained charts and the flatten chart in four formats"
+            "Thirteen charts in Vega, SVG, PNG and PDF"
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
@@ -138,21 +138,21 @@
       ],
       "validation": [
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
         },
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Vega-Lite 6.5 specifications",
-            "Six maintained charts and the flatten chart in four formats"
+            "Thirteen charts in Vega, SVG, PNG and PDF"
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
@@ -187,21 +187,21 @@
       ],
       "validation": [
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
         },
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Vega-Lite 6.5 specifications",
-            "Six maintained charts and the flatten chart in four formats"
+            "Thirteen charts in Vega, SVG, PNG and PDF"
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
@@ -236,21 +236,70 @@
       ],
       "validation": [
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Legend, field name and region suites",
             "Standard input and output tests",
             "Packaged executable"
           ],
           "result": "passed",
-          "detail": "37 tests passed on each of the native Linux, macOS and Windows builds. The archives of the linked release come from those builds.",
-          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-233307bc0b84"
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
         },
         {
-          "base": "233307bc0b8474cf1e34d24abc3ad8f5910af387",
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
           "tests": [
             "Vega-Lite 6.5 specifications",
-            "Six maintained charts and the flatten chart in four formats"
+            "Thirteen charts in Vega, SVG, PNG and PDF"
+          ],
+          "result": "passed",
+          "detail": "Passed on a native Linux build."
+        }
+      ]
+    },
+    {
+      "id": "aggregate-titles",
+      "title": "Show both literal field names in argmax and argmin titles in static exports",
+      "summary": "Generated verbal and functional titles retained the backslashes used to escape the second field reference. The axis title and the accessible point label now display both field names without escape characters.",
+      "role": "fix",
+      "draft": null,
+      "upstream_refs": [],
+      "fix": {
+        "originals": [
+          "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd"
+        ],
+        "commits": [],
+        "why_together": "The embedded compiler, its build record and the SVG regression test change together."
+      },
+      "depends_on": [
+        "literal-fields",
+        "nsiccha/vega-lite#aggregate-titles"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "2858b6506d9620a47ac280a251ae47490ff0f221",
+          "why": "Compiler source used for both builds."
+        }
+      ],
+      "validation": [
+        {
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
+          "tests": [
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Packaged executable"
+          ],
+          "result": "passed",
+          "detail": "38 workflow checks passed on the native Linux build, including the SVG axis titles and accessible labels.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-5e046476e0aa"
+        },
+        {
+          "base": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd",
+          "tests": [
+            "Vega-Lite 6.5 specifications",
+            "Thirteen charts in Vega, SVG, PNG and PDF"
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
