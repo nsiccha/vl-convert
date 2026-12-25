@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-20T12:06:14Z",
+  "prepared_at": "2026-12-25T04:00:00Z",
   "line": {
     "repo": "nsiccha/vl-convert",
     "ref": "dogfood",
-    "sha": "5e046476e0aa0ab6652fa7766179a5b8ad0b8bdd"
+    "sha": "35501b45e80761e5effc8321896578b789b3f8d2"
   },
   "upstream": {
     "repo": "vega/vl-convert",
@@ -303,6 +303,46 @@
           ],
           "result": "passed",
           "detail": "Passed on a native Linux build."
+        }
+      ]
+    },
+    {
+      "id": "facet-cell-sizes",
+      "title": "Size facet cells by the categories on their own scales in static exports",
+      "summary": "A facet cell with its own categories was one step too large if another layer or a filter left rows out, and had no size if the field name had dots, brackets or quotes. Selections, marks without a position and colour bars in such a facet stopped the drawing. The cells now count the categories on their own scale, and everything inside of them can read their size.",
+      "role": "fix",
+      "draft": null,
+      "upstream_refs": [],
+      "fix": {
+        "originals": [
+          "35501b45e80761e5effc8321896578b789b3f8d2"
+        ],
+        "commits": [],
+        "why_together": "The embedded compiler, its build record and the SVG regression test change together."
+      },
+      "depends_on": [
+        "literal-fields",
+        "nsiccha/vega-lite#facet-cell-sizes"
+      ],
+      "requires": [
+        {
+          "name": "vega-lite",
+          "repo": "nsiccha/vega-lite",
+          "sha": "a01ac3d4e12480d7bf79f9cb928b276e81f16de1",
+          "why": "Compiler source used for both builds."
+        }
+      ],
+      "validation": [
+        {
+          "base": "35501b45e80761e5effc8321896578b789b3f8d2",
+          "tests": [
+            "Legend, field name and region suites",
+            "Standard input and output tests",
+            "Packaged executable"
+          ],
+          "result": "passed",
+          "detail": "The release workflow passed these tests, with the new SVG test of the cell sizes, on Linux, macOS and Windows. This index is published only after that.",
+          "evidence": "https://github.com/nsiccha/vl-convert/releases/tag/aov-legend-35501b45e807"
         }
       ]
     }
