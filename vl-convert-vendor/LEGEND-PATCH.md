@@ -1,11 +1,11 @@
-# Maintained Vega-Lite 6.5 compiler: region selections, legend and literal field repairs
+# Maintained Vega-Lite 6.5 compiler: region selections, legend, literal field and facet size repairs
 
 This fork adds Vega-Lite 6.5 as the default compiler. Its vendored 6.5 module
 is built from Vega-Lite source commit
-`2858b6506d9620a47ac280a251ae47490ff0f221`: upstream's region (lasso)
+`a01ac3d4e12480d7bf79f9cb928b276e81f16de1`: upstream's region (lasso)
 selections ([vega/vega-lite#9723](https://github.com/vega/vega-lite/pull/9723))
 together with the continuous fill/stroke legend, literal field, conditional
-color legend and empty region path repairs. It is a maintained patch, not the
+color legend, empty region path and facet cell size repairs. It is a maintained patch, not the
 unmodified npm 6.5.0 release. The other version selectors retain their original
 compilers.
 
@@ -21,6 +21,13 @@ paths and explicit output aliases retain their semantics. In generated
 argmax and argmin titles, both field names appear without reference escapes.
 For example, the axis and point description use “a.b for max c.d” when the
 fields are named “a.b” and “c.d”.
+
+A facet cell with its own discrete scale and a step is as high (or wide) as the
+categories on that scale need. Rows that another layer uses, or that a filter
+drops, do not count, and the name of the category field may contain dots,
+brackets, quotes and backslashes. Marks, selections and legends inside of the
+cell can read its size. A cell of a facet inside of another facet is still sized
+by all of its rows.
 
 Conditional color rules (`config.scale.invalid` and value conditions on
 field-encoded `color`/`fill`/`stroke` channels) do not leak into unrelated

@@ -203,3 +203,50 @@ async fn aggregate_titles_display_both_literal_field_names() {
         assert_eq!(point_positions(&output.svg).len(), 1);
     }
 }
+
+#[tokio::test]
+async fn facet_cells_are_as_high_as_their_own_categories() {
+    let converter = VlConverter::default();
+    for field in ["line", "a.b", "a[0]", "it's", "a \"b\""] {
+        // Panels with 8, 6 and 4 categories, and a reference value without one in each.
+        let mut rows = vec![];
+        for (panel, count) in [("A", 8), ("B", 6), ("C", 4)] {
+            for i in 0..count {
+                rows.push(json!({"panel": panel, "x": i, field: format!("line {i}"), "source": 1}));
+            }
+            rows.push(json!({"panel": panel, "x": 2, "source": 2}));
+        }
+        let x = json!({"field": "x", "type": "quantitative"});
+        let spec = json!({
+            "data": {"values": rows},
+            "facet": {"row": {"field": "panel"}},
+            "resolve": {"scale": {"y": "independent"}},
+            "spec": {"layer": [
+                {
+                    "transform": [{"filter": "datum.source === 1"}],
+                    "mark": "point",
+                    "encoding": {"x": x, "y": {"field": field_reference(field), "type": "nominal"}}
+                },
+                {
+                    "transform": [{"filter": "datum.source === 2"}],
+                    "mark": "rule",
+                    "encoding": {"x": x}
+                }
+            ]}
+        });
+        let output = converter
+            .vegalite_to_svg(spec, VlOpts::default(), SvgOpts::default())
+            .await
+            .unwrap();
+        assert_eq!(point_positions(&output.svg).len(), 18, "{field}");
+        let doc = roxmltree::Document::parse(&output.svg).unwrap();
+        // The rule in each cell is as high as the cell: 20 px for each category.
+        let mut heights: Vec<f64> = doc
+            .descendants()
+            .filter(|n| n.attribute("aria-roledescription") == Some("rule mark"))
+            .map(|n| n.attribute("y2").unwrap().parse::<f64>().unwrap().abs())
+            .collect();
+        heights.sort_by(f64::total_cmp);
+        assert_eq!(heights, [80.0, 120.0, 160.0], "{field}");
+    }
+}
